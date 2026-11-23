@@ -5,9 +5,10 @@ Shows every link in the project in a window:
   [x] reassign  |  Link  |  Type  |  Instances  |  Current Workset  |  New Workset (editable)
 
 The default new workset name is "Link-<EXT>-<Filename>", for example
-Link-RVT-Architecture23. Rows already on that workset start unchecked.
+Link-RVT-Architecture23. DWG and DXF links all default to "Link-DWG". Rows already on that workset start unchecked.
 Checked rows are moved (link instances and their link type) to the named
-workset, which is created if it doesn't exist. Elements owned by another
+workset, which is created if it doesn't exist. Links already on a workset
+with "link" in its name also start unchecked. Elements owned by another
 user, or out of date with central, are skipped.
 """
 
@@ -98,9 +99,16 @@ def get_link_file_name(type_elem):
         return ""
 
 
+# CAD drawings share one workset instead of one per file.
+SHARED_CAD_EXTENSIONS = ("DWG", "DXF")
+SHARED_CAD_WORKSET = "Link-DWG"
+
+
 def build_link_workset_name(file_name, fallback_ext):
     base, ext = os.path.splitext(file_name)
     ext = ext.lstrip(".").upper() or fallback_ext
+    if ext in SHARED_CAD_EXTENSIONS:
+        return SHARED_CAD_WORKSET
     base = base or file_name or "Unknown"
     return sanitize_workset_name("Link-{0}-{1}".format(ext, base))
 
@@ -197,7 +205,8 @@ def show_links_window(rows, names_by_id, existing):
     intro = TextBlock()
     intro.Text = ("Check the links to move. Edit the new workset name if needed; "
                   "missing worksets are created.\n"
-                  "Default name: Link-<file type>-<file name>. Rows already on that workset start unchecked.")
+                  "Default name: Link-<file type>-<file name> (DWG/DXF: Link-DWG). Links already on that workset, or on any "
+                  "workset with \"Link\" in its name, start unchecked.")
     intro.Margin = Thickness(0, 0, 0, 10)
     root.Children.Add(intro)
 
@@ -229,9 +238,12 @@ def show_links_window(rows, names_by_id, existing):
         default_ws = existing.get(row.default_workset.lower())
         already_there = (default_ws is not None and
                          all(get_workset_id(i) == default_ws.Id.IntegerValue for i in row.instances))
+        # Already on a link workset (any workset with "link" in its name) -> leave unchecked
+        on_link_workset = all("link" in names_by_id.get(get_workset_id(i), "").lower()
+                              for i in row.instances)
 
         check = CheckBox()
-        check.IsChecked = not already_there
+        check.IsChecked = not (already_there or on_link_workset)
         check.VerticalAlignment = VerticalAlignment.Center
         place(check, r_index + 1, 0)
         place(text_cell(row.file_name or "(unnamed)"), r_index + 1, 1)

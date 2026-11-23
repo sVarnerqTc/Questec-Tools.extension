@@ -1,7 +1,7 @@
 tooltip:
   en_us: >-
     Lists every Revit, CAD and point cloud link with its current workset. Check the links to move and
-    edit the new workset name if needed (default Link-<EXT>-<Filename>, e.g. Link-RVT-Architecture23).
+    edit the new workset name if needed (default Link-<EXT>-<Filename>, e.g. Link-RVT-Architecture23; DWG/DXF default to Link-DWG).
     Missing worksets are created. Elements owned by others are skipped.
 
 title:
