@@ -1,0 +1,17 @@
+tooltip:
+  en_us: >-
+    Flags duct fittings and duct accessories whose family isn't in the SysQue Specifications.xml list.
+    Uses the current selection if there is one, otherwise what's visible in the active view. Flagged
+    elements are temporarily isolated and selected, with a summary by family.
+    Checks against the family list stored with the button. Shift+Click to update that list from a
+    SysQue Specifications.xml (shows what will be added/removed before saving).
+
+title:
+  en_us: >-
+    Family
+
+    Check
+authors:
+  - 'SVarner'
+help_url:
+min_revit_version: 2019

@@ -1,5 +1,8 @@
 title:
-  en_us: Hide Unavailable
+  en_us: >-
+    Hide
+
+    Checked Out
 tooltip:
   en_us: Temporarily hides in-view elements that are currently checked out or borrowed by another user so unavailable work is kept out of the way.
 authors:

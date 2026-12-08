@@ -1,8 +1,5 @@
 title:
-  en_us: >-
-    Points
-  
-    From CSV
+  en_us: CSV Import
 tooltip: Import a CSV in the format Point#,X,Y,Z,Comments. The first row is included.
 author: Stephen Varner
 script: PointsFromCSV.py

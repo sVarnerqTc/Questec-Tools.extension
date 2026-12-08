@@ -1,0 +1,117 @@
+# Approved family names for Family Check (from SysQue Specifications.xml).
+# Updated: 2026-12-08 from C:\Users\stephen.varner.prv\OneDrive - QuesTec Constructors, Inc\Documents\GitHub\Sysque-Configuration\Specifications.xml
+# Update with Shift+Click on the Family Check button. One family name per line.
+CL Ward Galv-Stl FDPC-GA Press-On Framed Access Door
+CL Ward Galv-Stl LHTAD1612 High Temp Rnd Access Door
+Duct Canvas
+Ductmate Galv Steel 24GaTapered High Efficiency Takeoff RAW
+Ductmate Galv-Stl FDPH-GA Hinge And Cam Square Frame Access Door
+Ductmate GS GS-GA24-D Tapered High Efficiency Takeoff - Damper PR
+Ductmate GS GS-GA26-D Tapered High Efficiency Takeoff - Damper PR
+Elgen AL HET-AL-GA26 Super Standoff High Efficiency Take-Off RAW
+Elgen GS HET-PCD-D Round Saddle High Efficiency Take-Off
+End Cap
+Fire Damper Box
+GSM Duct Canvas
+GSM Galv-Stl Rectangular Roof Curb
+GSM Mitred Offset
+GSM Oval to Square
+GSM Radius Offset
+GSM Rect End Cap
+GSM Rect Offset
+GSM Rect Transition
+GSM Rectangular Bend
+GSM Rectangular Breeches
+GSM Rectangular Elbow_RT_RH
+GSM Rectangular Elbow_ST_RH
+GSM Rectangular Elbow_ST_SH
+GSM Rectangular End Cap
+GSM Rectangular Offset_Double Radius
+GSM Rectangular Offset_Mitered
+GSM Rectangular Radius Bend
+GSM Rectangular Shoe Tap
+GSM Rectangular Shoe Tap On Round Duct
+GSM Rectangular Square Tap
+GSM Rectangular Square Tee
+GSM Rectangular Tap On Round Duct
+GSM Rectangular Tap_Shoe
+GSM Rectangular Tap_Straight
+GSM Rectangular Transition
+GSM Reducing Elbow Rectangular
+GSM Reducing Rectangular Bend
+GSM Round To Square
+GSM Side Branch
+GSM Square To Oval
+GSM Square To Round
+GSM Trouser Piece
+Hranec Galv-Stl Saddle Tap BEAD
+Linx Galv-Stl FOIL Take-Off BEAD
+Linx Galv-Stl FOILR Take-Off RAW
+LINX U-TC Tee GS BEADxBEADxBEAD
+McGill GS SR4TBR Reducing Bullhead Tee BeadxBeadxBead
+Mitred Offset
+Oval Bend
+Oval Bend Mitered
+Oval Coupling
+Oval End Cap
+Oval Reducer
+Oval Shoe Spigot Take-off
+Oval Stirrup Hanger
+P1000T-GR UniStrut Duct Hanger 1 5_8
+Pottorff Galv-Stl FSD-141-R Horizontal Mount Fire Smoke Damper RAWxRAW
+Pottorff Galv-Stl FSD-141-R Vertical Mount Fire Smoke Damper RAWxRAW
+PRICE Galv-Stl RAC Return Air Canopy
+PTRFF AL EFD-435 Drainable Blade Louver
+PTRFF Galv-Stl FSD-151 Horizontal Mount Fire Smoke Damper RAWxRAW
+PTRFF Galv-Stl FSD-151 Vertical Mount Fire Smoke Damper RAWxRAW
+PTRFF Galv-Stl FSD-151-O Vertical Mount Fire Smoke Damper RAWxRAW
+Radius Bend
+Radius Offset
+Rectangular coupling
+Rectangular End Cap
+Rectangular Offset
+Rectangular Radius Bend
+Rectangular Shoe Tap
+Rectangular Shoe Tap On Round Duct
+Rectangular Square Tap
+Rectangular Square Tee
+Rectangular Square Throat Radius Heel Elbow
+Rectangular Transition
+Rectangular Volume Damper
+Reducer Lateral
+Reducing Elbow Rectangular
+Reducing Rectangular Bend
+Round Bellmouth
+Round Conical Tap
+Round Coupling
+Round Duct Canvas
+Round Gored  Elbow
+Round Reducer
+Round Shoe Spigot Take-off
+Round_Tee
+Ruskin GS CDR25 Round Control Damper RAWxRAW
+Ruskin GS FSD37 B Rect Fire-Smoke Damper
+Ruskin GS MD35 Manual Balancing Damper
+SFTGS Galv-Stl BRT Reducing Bullhead Tee BEADxBEADxBEAD
+SHAPE Galv-Stl Drop Cheek Radius Elbow RAWxRAW
+SHAPE Galv-Stl Drop Cheek Radius Tee RAWxRAW
+SHAPE Galv-Stl Pair of Pants RAWxRAWxRAW
+SHAPE Galv-Stl Sq Throat and Heel Tee RAWxRAWxRAW
+SHAPE Galv-Stl Sq Throat and Radius Heel Elbow RAWxRAW
+Side Branch
+Site Survey Work Rectangular Floor Sleeve_FB
+Site Survey Work Rectangular Wall Sleeve_FB
+SMC Galv-Stl E-Z Tap Collar W Damper BEAD
+SMC Galv-Stl Super Heto W 2in Standoff BEAD
+Spiramir AL SAF490 4-Piece Elbow BEADxBEAD
+Spiramir AL SATAP45 Saddle Tap BEAD
+Spiramir Galv-Stl SATAP90 Saddle Tap BEAD
+Square To Oval
+Square To Round
+SSW Control Point
+SSW Layout Point
+Stamped Fitting Galvanized BTOBD Bellmouth Take_Off Damper Bead
+Stamped Fitting GalvSteel Gasket Damper GD Bead x Bead
+Stamped Fitting GalvSteel Saddle Tap GDST Bead
+Trouser Piece
+Wrap Round Hanger
