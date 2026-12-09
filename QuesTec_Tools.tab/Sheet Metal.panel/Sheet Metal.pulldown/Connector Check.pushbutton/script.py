@@ -13,9 +13,10 @@ e.g. a duct's C2 "TDC-2" meeting the next piece's C1 "TDC-1" -> both "TDC".
     looked through: the pieces on either side of them are compared instead.
     Any other piece with a blank name (elbows, offsets, etc.) is flagged.
   * Allowed pairs of different types: Raw <-> Bead and Crimp.
-  * Flex duct and VAV boxes have no connector names, so the piece connecting
-    to them must use an allowed type: flex -> Raw; VAV -> S and Drive or Raw.
-    The flex / VAV itself is not checked.
+  * Flex duct, mechanical equipment (VAVs etc.) and duct accessories are not
+    checked by name; the piece connecting to them must use an allowed type:
+    flex -> Raw or Bead and Crimp; equipment / accessories -> S and Drive or Raw.
+  * Connections to air terminals are ignored.
   * Open (unconnected) ends are ignored.
 
 Scope: the current selection if there is one; otherwise everything visible in
@@ -56,10 +57,15 @@ COMPATIBLE_PAIRS = [
     ("raw", "bead and crimp"),
 ]
 # Connection types allowed to connect to pieces that have no connector names
-# (lowercase). Flex duct by category; VAV by family name containing "VAV".
-FLEX_OK_TYPES = ["raw"]
-VAV_FAMILY_TEXT = "vav"
-VAV_OK_TYPES = ["s and drive", "raw"]
+# (lowercase), by category of the piece being connected to.
+FLEX_OK_TYPES = ["raw", "bead and crimp"]
+# Connections to these categories are not checked at all.
+IGNORED_CATEGORIES = [int(BuiltInCategory.OST_DuctTerminal)]
+EQUIPMENT_OK_TYPES = ["s and drive", "raw"]
+EQUIPMENT_CATEGORIES = {
+    int(BuiltInCategory.OST_MechanicalEquipment): "equipment",
+    int(BuiltInCategory.OST_DuctAccessory): "accessory",
+}
 
 
 # ---------------------------------------------------------------- helpers
@@ -126,16 +132,23 @@ def is_flex(element):
         return False
 
 
+def is_ignored(element):
+    try:
+        return eid(element.Category.Id) in IGNORED_CATEGORIES
+    except Exception:
+        return False
+
+
 def fixed_rule(element):
     """(label, allowed types) for pieces without connector names, else None."""
     if is_flex(element):
         return ("flex", FLEX_OK_TYPES)
     try:
-        family = element.Symbol.FamilyName or ""
+        label = EQUIPMENT_CATEGORIES.get(eid(element.Category.Id))
     except Exception:
-        family = ""
-    if VAV_FAMILY_TEXT in family.lower():
-        return ("VAV", VAV_OK_TYPES)
+        label = None
+    if label:
+        return (label, EQUIPMENT_OK_TYPES)
     return None
 
 
@@ -229,10 +242,10 @@ def find_mismatches(elements):
     mismatches = []
     for element in elements:
         if is_pass_through(element) or fixed_rule(element):
-            continue   # couplings: compared through; flex / VAV: not checked
+            continue   # couplings: compared through; flex/equipment/accessories: not checked
         for connector in get_connectors(element):
             neighbor, neighbor_conn, passed = resolve_neighbor(connector)
-            if neighbor is None:
+            if neighbor is None or is_ignored(neighbor):
                 continue
             key = tuple(sorted([(eid(element), connector.Id), (eid(neighbor), neighbor_conn.Id)]))
             if key in seen:
