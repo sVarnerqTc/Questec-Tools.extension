@@ -12,6 +12,10 @@ e.g. a duct's C2 "TDC-2" meeting the next piece's C1 "TDC-1" -> both "TDC".
   * Only couplings (family name contains "Coupling") with blank names are
     looked through: the pieces on either side of them are compared instead.
     Any other piece with a blank name (elbows, offsets, etc.) is flagged.
+  * Allowed pairs of different types: Raw <-> Bead and Crimp.
+  * Flex duct and VAV boxes have no connector names, so the piece connecting
+    to them must use an allowed type: flex -> Raw; VAV -> S and Drive or Raw.
+    The flex / VAV itself is not checked.
   * Open (unconnected) ends are ignored.
 
 Scope: the current selection if there is one; otherwise everything visible in
@@ -47,6 +51,15 @@ CATEGORIES = [
 SUFFIX = re.compile(r"\s*-\s*\d+\s*$")
 MAX_PASS_THROUGH = 5   # max blank couplings to look through in a row
 PASS_THROUGH_FAMILY_TEXT = "coupling"   # only these families are looked through
+# Pairs of different connection types that are allowed to connect (lowercase).
+COMPATIBLE_PAIRS = [
+    ("raw", "bead and crimp"),
+]
+# Connection types allowed to connect to pieces that have no connector names
+# (lowercase). Flex duct by category; VAV by family name containing "VAV".
+FLEX_OK_TYPES = ["raw"]
+VAV_FAMILY_TEXT = "vav"
+VAV_OK_TYPES = ["s and drive", "raw"]
 
 
 # ---------------------------------------------------------------- helpers
@@ -97,6 +110,33 @@ def connection_type(name):
     """'TDC-1' -> 'tdc', 'Drive and S -2' -> 'drive and s'."""
     base = SUFFIX.sub("", name or "")
     return " ".join(base.split()).lower()
+
+
+def types_match(name_a, name_b):
+    type_a, type_b = connection_type(name_a), connection_type(name_b)
+    if type_a == type_b:
+        return True
+    return any(set((type_a, type_b)) == set(pair) for pair in COMPATIBLE_PAIRS)
+
+
+def is_flex(element):
+    try:
+        return eid(element.Category.Id) == int(BuiltInCategory.OST_FlexDuctCurves)
+    except Exception:
+        return False
+
+
+def fixed_rule(element):
+    """(label, allowed types) for pieces without connector names, else None."""
+    if is_flex(element):
+        return ("flex", FLEX_OK_TYPES)
+    try:
+        family = element.Symbol.FamilyName or ""
+    except Exception:
+        family = ""
+    if VAV_FAMILY_TEXT in family.lower():
+        return ("VAV", VAV_OK_TYPES)
+    return None
 
 
 def family_label(element):
@@ -188,8 +228,8 @@ def find_mismatches(elements):
     checked = 0
     mismatches = []
     for element in elements:
-        if is_pass_through(element):
-            continue   # its neighbors are compared through it
+        if is_pass_through(element) or fixed_rule(element):
+            continue   # couplings: compared through; flex / VAV: not checked
         for connector in get_connectors(element):
             neighbor, neighbor_conn, passed = resolve_neighbor(connector)
             if neighbor is None:
@@ -200,23 +240,34 @@ def find_mismatches(elements):
             seen.add(key)
             checked += 1
             name_a = connector_name(element, connector)
-            name_b = connector_name(neighbor, neighbor_conn)
-            if name_a and name_b and connection_type(name_a) == connection_type(name_b):
-                continue
+            rule = fixed_rule(neighbor)
+            if rule:
+                name_b = ""
+                if name_a and connection_type(name_a) in rule[1]:
+                    continue
+            else:
+                name_b = connector_name(neighbor, neighbor_conn)
+                if name_a and name_b and types_match(name_a, name_b):
+                    continue
             mismatches.append({
                 "a": element, "a_name": name_a, "a_n": connector_number(element, connector),
                 "b": neighbor, "b_name": name_b, "b_n": connector_number(neighbor, neighbor_conn),
                 "through": passed,
+                "rule": rule,
                 "b_in_scope": eid(neighbor) in in_scope,
             })
     return checked, mismatches
 
 
 def describe(m):
-    def side(elem, n, name):
+    def side(elem, n, name, rule=None):
+        if rule:
+            return u"{0} {1} ({2} - needs {3})".format(
+                family_label(elem), eid(elem), rule[0],
+                " or ".join(t.title().replace(" And ", " and ") for t in rule[1]))
         return u"{0} {1} C{2} = {3}".format(family_label(elem), eid(elem), n, u'"{0}"'.format(name) if name else "(blank)")
     through = u" (through {0} coupling{1})".format(len(m["through"]), "s" if len(m["through"]) > 1 else "") if m["through"] else u""
-    return u"{0}  <->  {1}{2}".format(side(m["a"], m["a_n"], m["a_name"]), side(m["b"], m["b_n"], m["b_name"]), through)
+    return u"{0}  <->  {1}{2}".format(side(m["a"], m["a_n"], m["a_name"]), side(m["b"], m["b_n"], m["b_name"], m.get("rule")), through)
 
 
 def main():

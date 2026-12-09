@@ -2,7 +2,7 @@ tooltip:
   en_us: >-
     Checks that connecting ductwork matches: at every joint, the connector name on one piece (C1/C2 Name or
     Connector Name1/2) must be the same connection type as the piece it connects to, e.g. TDC to TDC.
-    Only couplings with blank names are looked through; elbows and other fittings with blank names are flagged. Uses the selection or the active view; mismatched joints are
+    Only couplings with blank names are looked through; elbows and other fittings with blank names are flagged. Raw to Bead and Crimp is allowed, only Raw may connect to flex duct, and only S and Drive or Raw may connect to a VAV (the flex / VAV itself isn't checked). Uses the selection or the active view; mismatched joints are
     isolated, selected and listed in the output window.
 
 title:
