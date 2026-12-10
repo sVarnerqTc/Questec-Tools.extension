@@ -1,0 +1,14 @@
+title:
+  en_us: >-
+    Duct Length
+
+    Check
+tooltip:
+  en_us: >-
+    Flags ducts (Ducts category) longer than 58 inches. Uses the current selection if there is one,
+    otherwise what's visible in the active view. Long ducts are temporarily isolated and selected,
+    and a summary is shown.
+authors:
+  - 'SVarner'
+help_url:
+min_revit_version: 2019

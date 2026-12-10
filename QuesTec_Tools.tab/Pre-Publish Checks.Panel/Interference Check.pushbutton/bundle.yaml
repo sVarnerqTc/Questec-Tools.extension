@@ -1,0 +1,15 @@
+title:
+  en_us: >-
+    Interference
+
+    Check
+tooltip:
+  en_us: >-
+    Finds model elements that clash with each other. Uses the current selection if there is one,
+    otherwise every model element visible in the active view (links are not checked). Connected
+    pieces, insulation on its host, and hosted/nested families are not counted. Clashing elements
+    are temporarily isolated and selected, and a summary by category is shown.
+authors:
+  - 'SVarner'
+help_url:
+min_revit_version: 2019
